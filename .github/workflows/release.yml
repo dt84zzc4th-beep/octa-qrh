@@ -1,0 +1,59 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Build & Publish GitHub Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install IBM Plex Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-ibm-plex
+
+      - name: Set up Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: latest
+
+      - name: Run OPSEC Guard & Tests (includes pre-built STL checks)
+        run: |
+          python3 tools/opsec_guard.py .
+          python3 -m unittest discover -s tests -v
+
+      - name: Build PDFs & Verified USB-A Template
+        run: |
+          make clean
+          make pdf
+          make usb-demo
+          python3 tools/generate_usb_a.py --output dist/usb-a-demo --verify
+
+      - name: Package Release Bundles & SHA256SUMS
+        run: |
+          mkdir -p dist/release
+          cp dist/pdf/*.pdf dist/release/
+          (cd hardware-3d/stl && zip -r ../../dist/release/octa-qrh-hardware-stl.zip *.stl)
+          (cd dist && zip -r release/octa-qrh-usb-a-template.zip usb-a-demo)
+          (cd dist/release && sha256sum * > SHA256SUMS.txt)
+          ls -la dist/release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: dist/release/*

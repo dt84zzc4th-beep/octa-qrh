@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  opsec-and-tests:
+    name: OPSEC Guard, STL Validation & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run OPSEC Guard
+        run: python3 tools/opsec_guard.py .
+
+      - name: Run Unit Tests (includes pre-built STL checks)
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify Zero-Secret USB-A Demo Generation
+        run: |
+          make usb-demo
+          python3 tools/generate_usb_a.py --output dist/usb-a-demo --verify
+
+  build-manuals:
+    name: Build Typst Manuals (EN & CS)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install IBM Plex Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-ibm-plex
+
+      - name: Set up Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: latest
+
+      - name: Compile Manuals
+        run: make pdf
+
+      - name: Upload Manual PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: octa-qrh-manuals-pdf
+          path: dist/pdf/*.pdf
+          if-no-files-found: error

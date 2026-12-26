@@ -1,0 +1,49 @@
+# Syntetická ukázková konfigurace (Čeština)
+# Zkopírujte tento soubor do config/homelab.local.toml (v .gitignore!) pro vlastní build.
+# NIKDY necommitujte skutečné IP adresy, hesla ani osobní údaje.
+
+[meta]
+site_alias = "HOMELAB-UKAZKA"
+edition_rev = "v0.1.0-draft"
+updated_date = "2026-01-15"
+admin_name = "Alex Novák"
+admin_contact = "admin@lab.example"
+family_contact = "Petra Nováková"
+family_phone = "+000 555 0101"
+helper_name = "Jakub Dvořák (Důvěryhodný kamarád)"
+helper_contact = "pomoc@lab.example"
+helper_phone = "+000 555 0199"
+
+[network]
+wan_gateway = "192.0.2.1"
+core_switch = "192.0.2.2"
+hypervisor = "192.0.2.10"
+nas = "192.0.2.20"
+backup_host = "192.0.2.30"
+dns_primary = "198.51.100.53"
+dns_secondary = "203.0.113.53"
+domain = "lab.example"
+wifi_ssid = "HOMELAB-WIFI"
+guest_ssid = "HOMELAB-GUEST"
+
+[power]
+breaker_location = "Rozvaděč na chodbě — horní dvířka"
+ups_model = "Obecná UPS 1500VA (line-interactive)"
+ups_runtime_min = "18 min (běžná zátěž labu)"
+shutdown_pct = "25 %"
+water_shutoff = "Sklep, severní stěna (červená páka)"
+gas_shutoff = "Venkovní skříňka HUP (žlutý ventil)"
+
+[storage]
+pool_name = "tank-primary"
+raid_type = "RAID-Z2 / Dvojitá parita"
+local_backup = "Samostatný zálohovací server (192.0.2.30)"
+offline_drive_location = "Ohnivzdorný trezor — police B"
+offsite_backup = "Šifrovaný offsite cloud bucket"
+
+[recovery]
+usb_a_location = "Připnuto uvnitř tohoto QRH pořadače"
+break_glass_location = "Domácí trezor — červená zapečetěná obálka"
+fido2_key_location = "Klíčenka správce / trezor (záložní)"
+vault_app = "KeePassXC / Offline správce hesel"
+admin_binder_location = "Nástěnný držák vedle racku — pozice A"

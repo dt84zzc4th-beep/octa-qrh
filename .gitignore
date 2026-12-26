@@ -1,0 +1,43 @@
+# Build artifacts & compiled outputs
+dist/
+build/
+out/
+tmp/
+*.pdf
+
+# Local private overrides (NEVER commit real homelab data)
+*.local.toml
+*.local.typ
+*.local.yaml
+*.local.yml
+*.local.json
+config/*.local.*
+data/*.local.*
+
+# Secrets & keys
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+.env
+.env.*
+id_ed25519*
+id_rsa*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

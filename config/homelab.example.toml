@@ -1,0 +1,49 @@
+# Synthetic Clean-Room Example Configuration (English)
+# Copy this file to config/homelab.local.toml (gitignored!) for your own build.
+# NEVER commit real IP addresses, credentials, or personal contact data.
+
+[meta]
+site_alias = "HOME-LAB-EXAMPLE"
+edition_rev = "v0.1.0-draft"
+updated_date = "2026-01-15"
+admin_name = "Alex Carter"
+admin_contact = "admin@lab.example"
+family_contact = "Sam Carter"
+family_phone = "+000 555 0101"
+helper_name = "Jordan Lee (Trusted Friend)"
+helper_contact = "helper@lab.example"
+helper_phone = "+000 555 0199"
+
+[network]
+wan_gateway = "192.0.2.1"
+core_switch = "192.0.2.2"
+hypervisor = "192.0.2.10"
+nas = "192.0.2.20"
+backup_host = "192.0.2.30"
+dns_primary = "198.51.100.53"
+dns_secondary = "203.0.113.53"
+domain = "lab.example"
+wifi_ssid = "HOMELAB-WIFI"
+guest_ssid = "HOMELAB-GUEST"
+
+[power]
+breaker_location = "Hallway Utility Cabinet — Top Panel"
+ups_model = "Generic 1500VA Line-Interactive UPS"
+ups_runtime_min = "18 min (typical lab load)"
+shutdown_pct = "25%"
+water_shutoff = "Basement North Wall (red lever)"
+gas_shutoff = "Exterior Meter Box (yellow valve)"
+
+[storage]
+pool_name = "tank-primary"
+raid_type = "RAID-Z2 / Dual-Parity"
+local_backup = "Dedicated Backup Host (192.0.2.30)"
+offline_drive_location = "Fireproof Safe — Shelf B"
+offsite_backup = "Encrypted Offsite Object Bucket"
+
+[recovery]
+usb_a_location = "Clipped inside this QRH Binder"
+break_glass_location = "Home Safe — Red Sealed Envelope"
+fido2_key_location = "Admin Keyring / Safe (Spare)"
+vault_app = "KeePassXC / Offline Password Vault"
+admin_binder_location = "Rack Side Wall Mount — Slot A"

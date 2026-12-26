@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report an issue in templates, decision trees, scripts, CI, or 3D models.
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **OPSEC reminder:** Never paste real passwords, private keys, real emails, or RFC 1918 IP addresses. Use RFC 5737 examples (`192.0.2.x`, `lab.example`).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Admin Field Manual (Typst)
+        - Family Bus-Factor Kit (Typst)
+        - 3D Hardware (OpenSCAD / STL)
+        - DIY Assembly Cookbook
+        - Tools (OPSEC Guard / USB-A Generator)
+        - CI / Release Workflows
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / Edition
+      options:
+        - English (en)
+        - Czech (cs)
+        - Both / Language-independent
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly, including what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Run `make ...`
+        2. Observe error ...
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Typst / OpenSCAD / Python version, or printer + material for 3D parts.
+      placeholder: "e.g. Linux, Typst 0.15, Python 3.13"

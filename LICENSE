@@ -1,0 +1,37 @@
+# Dual Licensing Overview — octa-qrh
+
+`octa-qrh` uses a dual-license model to clearly separate executable tooling from
+handbook prose and physical 3D-printable hardware designs.
+
+## 1. Code, Templates & Automation — MIT License
+
+See [LICENSE-CODE](LICENSE-CODE) for the full text.
+
+Applies to:
+- Typst layout engines, styling code, scripts, and build tooling (`manuals/shared/*.typ`, `tools/`, `.github/`, `Makefile`)
+- Python scripts and CLI utilities (`tools/`)
+- Automated test suites (`tests/`)
+- CI/CD workflows and repository automation (`.github/`, `Makefile`)
+
+## 2. Prose, Guides & 3D Hardware — CC BY-SA 4.0
+
+See [LICENSE-CONTENT](LICENSE-CONTENT) for the summary and link to the full
+canonical legal code (`https://creativecommons.org/licenses/by-sa/4.0/legalcode`).
+
+Applies to:
+- Handbook prose, checklists, and decision trees (EN & CS editions, including inline prose inside `manuals/admin-qrh/` and `manuals/family-kit/`)
+- DIY Assembly Cookbook guides (`cookbook/`)
+- Parametric 3D models and exported printable meshes (`hardware-3d/`)
+- Diagrams, print artwork, showcase images, and general documentation (`assets/`, `*.md`)
+
+## Contributions
+
+By submitting a pull request to this repository, you agree that your
+contributions are licensed under the corresponding license above based on the
+paths modified.
+
+## Trademarks
+
+`octa-qrh` is an original octagonal sci-fi and aviation-inspired homelab design.
+It is not affiliated with, endorsed by, or derived from any commercial film,
+television, or gaming franchise.
